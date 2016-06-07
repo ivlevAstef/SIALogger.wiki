@@ -9,7 +9,8 @@ library for simplify log and assertion
 4. Contracts requires
 5. Not implemented
 6. Log format
-7. Colorful
+7. Extensions
+8. Colorful
 
 ## Description
 ### Config
@@ -59,5 +60,46 @@ Macros List:
 * `SIARequiresArrayInterval(BEGIN, VALUE, END)` For example: `SIARequiresArrayInterval(0, model.value, 100)`
 
 ### Not implemented
-NotImplemented abort program only debug mode, but always logs.
+Not implemented abort program only debug mode, but always logs.
 Use macros `SIANotImplemented()`
+
+### Log format
+Supported seven tokens:
+* `%t` - log time. see more: Config/Format time.
+* `%L` - log level, with normal name. For example: 'Fatal', 'Error', 'Warning', 'Info', 'Trace'.
+* `%3` - log level, with short name. For example: 'FTL', 'ERR', 'WRN', 'INF', 'TRC'.
+* `%U` - log level, with upper case normal name. For example: 'FATAL', 'ERROR', 'WARNING', 'INFO', 'TRACE'.
+* `%f` - log file.
+* `%l` - log line.
+* `%m` - log message.
+
+Log format supported into `SIALogConsoleOutput` and `SIALogDocumentsFileOutput`. Your can init there classes with format string. For example:  
+`[[SIALogConsoleOutput alloc] initWithFormat:@"%t [%U] {%f:%l}: %m"]`
+
+Also your can using SIALogFormatter class. For example:  
+```
+SIALogMessage* msg = ...;  
+SIALogFormatter* formatter = [[SIALogFormatter alloc] initWithFormat:@"%t [%L] {%f:%l}: %m"]; 
+NSString* fullLogText = [formatter toString:msg];
+```
+### Extensions
+Your can wrote SIALogOutputProtocol implementation. For example, your want to wrote logs into BD. Your can wrote:
+```
+#import "SIALogOutputProtocol.h"
+
+@interface YourLogBDOutput : NSObject <SIALogOutputProtocol>
+@end
+
+@implementation YourLogBDOutput
+- (void)log:(SIALogMessage*)msg {
+  writeToBD (...);
+}
+@end
+
+...
+//initialized code
+[SIALogConfig setOutputs:@[ [YourLogBDOutput new] ]];
+```
+
+###Colorful
+
