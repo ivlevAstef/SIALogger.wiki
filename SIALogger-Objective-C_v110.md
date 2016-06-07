@@ -102,4 +102,32 @@ Your can wrote SIALogOutputProtocol implementation. For example, your want to wr
 ```
 
 ###Colorful
-Your can plug color module. See more Install paragraph: (Logger)[https://github.com/ivlevAstef/SIALogger#L26]
+Your can plug color module. See more Install paragraph: [Colorful](https://github.com/ivlevAstef/SIALogger/blame/master/README.md#L26-L29)
+
+For usage your must rewrite outputs on `SIALogColoredConsoleOutput`. For example:
+```
+[SIALogConfig setOutputs:@[ [SIALogColoredConsoleOutput new] ]];
+```
+The output supported log format (see above), but contains additional token: `%c`. This token beginning/ending paint text, use colors for current message level. For example:
+```
+[SIALogConfig setOutputs:@[ [[SIALogColoredConsoleOutput alloc] initWithFormat:@"%t %c[%3]%c {%f:%l}: %m"] ]];
+
+SIALogTrace(@"message 1");
+SIALogInfo(@"message 2");
+SIALogWarning(@"message 3");
+SIALogError(@"message 4");
+SIALogFatal(@"message 5");
+```
+
+And your can see similar log:  
+![Log View](https://cloud.githubusercontent.com/assets/5517599/15848089/800436b6-2cac-11e6-8144-e137a9db9ab2.png)  
+
+As well your can change level color. For example:
+```
+SIALogColoredConsoleOutput* output = [[SIALogColoredConsoleOutput alloc] initWithFormat:@"%t %c[%U] {%f:%l}:%c %m"];
+
+[output setForegroundColor:[[SIALogColor alloc] initByRed:255 Green:0 Blue:0] OnLevel:[SIALogLevels Error]];
+[output setBackgroundColor:[[SIALogColor alloc] initByRed:0 Green:255 Blue:0] OnLevel:[SIALogLevels Error]];
+
+[SIALogConfig setOutputs:@[ output ]];
+```
