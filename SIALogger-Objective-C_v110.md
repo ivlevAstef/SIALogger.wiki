@@ -30,13 +30,14 @@ Supported five log level:
 
 Fatal log always abort a program.  
 
-For log use Macros `SIALog{LEVEL}(MSG, ...)`. For example:  
+For log use macroses `SIALog{LEVEL}(MSG, ...)`. For example:  
 `SIALogTrace(@"Trace message with value:%@", value);`  
   
-If you needs log by condition use Macros `SIALog{LEVEL}If(CONDITION, MSG, ...)`. For example:  
+If you needs log by condition use macroses `SIALog{LEVEL}If(CONDITION, MSG, ...)`. For example:  
 `SIALogWarningIf(nil == model, @"Model is nil");`  
   
-If you needs log by condition and return from function (or other action) use Macros `SIALog{LEVEL}If(CONDITION, MSG, ...)`. For example: ` if (SIALogInfoIf(nil == model, @"Model is nil")) { return; }`
+If you needs log by condition and return from function (or other action) use macroses `SIALog{LEVEL}If(CONDITION, MSG, ...)`. For example:  
+`if (SIALogInfoIf(nil == model, @"Model is nil")) { return; }`
 
 ### Assertion
 Assertion abort program only debug mode, but always logs.
@@ -45,7 +46,7 @@ For assert use Macros `SIALogAssertMsg(CONDITION, MSG, ...)` or `SIALogAssert(CO
 
 ### Check
 Check always log and abort program.
-For check use method `SIALogCheck(CONDITION)` For example:  
+For check use macros `SIALogCheck(CONDITION)` For example:  
 `SIALogCheck(nil == model)`
 
 ### Contracts requires
@@ -61,7 +62,7 @@ Macros List:
 
 ### Not implemented
 Not implemented abort program only debug mode, but always logs.
-Use macros `SIANotImplemented()`
+Use macros: `SIANotImplemented()`
 
 ### Log format
 Supported seven tokens:
@@ -78,8 +79,8 @@ Log format supported into `SIALogConsoleOutput` and `SIALogDocumentsFileOutput`.
 
 Also your can using SIALogFormatter class. For example:  
 ```
-SIALogMessage* msg = ...;  
-SIALogFormatter* formatter = [[SIALogFormatter alloc] initWithFormat:@"%t [%L] {%f:%l}: %m"]; 
+SIALogMessage* msg = ...;
+SIALogFormatter* formatter = [[SIALogFormatter alloc] initWithFormat:@"%t [%L] {%f:%l}: %m"];
 NSString* fullLogText = [formatter toString:msg];
 ```
 ### Extensions
