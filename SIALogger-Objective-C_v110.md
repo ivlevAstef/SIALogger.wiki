@@ -102,4 +102,4 @@ Your can wrote SIALogOutputProtocol implementation. For example, your want to wr
 ```
 
 ###Colorful
-
+Your can plug color module. See more Install paragraph: (Logger)[https://github.com/ivlevAstef/SIALogger#L26]
